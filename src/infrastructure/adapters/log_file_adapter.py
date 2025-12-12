@@ -13,7 +13,7 @@ class LogFileAdapter(LogReader):
         lines = []
         new_position = last_position
 
-        if not os.path.exist(file_path):
+        if not os.path.exists(file_path):
             print(f"Advertencia: Archivo no encontrado en {file_path}")
             return [], last_position
 

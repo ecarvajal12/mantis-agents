@@ -13,7 +13,7 @@ class CollectRawLogs:
         self._log_reader = log_reader
         self._raw_transmitter = raw_transmitter
 
-    def execute(self, hostname: str, file_path: str, last_position: int):
+    async def execute(self, hostname: str, file_path: str, last_position: int, behavior_context):
         """
         Lee el log, envía el bloque crudo al Agente P y devuelve la nueva posición.
         """
@@ -25,7 +25,7 @@ class CollectRawLogs:
             raw_block = RawLogBlock(hostname, file_path, raw_lines)
 
             # 3. Transmitir
-            success = self._raw_transmitter.transmit_raw_block(raw_block)
+            success = await self._raw_transmitter.transmit_raw_block(raw_block, behavior_context)
 
             if success:
                 print(f"[{hostname}] Transmitidos {len(raw_lines)} líneas de log crudo de {file_path}")

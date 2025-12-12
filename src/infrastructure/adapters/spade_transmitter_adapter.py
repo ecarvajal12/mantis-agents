@@ -15,11 +15,11 @@ class SPADETransmitterAdapter(RawLogTransmitter, RemoteLogTransmitter):
     Implementa las interfaces de transmisión usando el framework SPADE.
     """
 
-    def __init__(self, agent_reference):
-        # La referencia al agente SPADE es necesaria para acceder al método send()
-        self.agent = agent_reference
+    def __init__(self, sender_jid):
+        # Almacenamos JID destino
+        self.sender_jid = sender_jid
 
-    def transmit_raw_block(self, raw_block: RawLogBlock) -> bool:
+    async def transmit_raw_block(self, raw_block: RawLogBlock, behavior_context) -> bool:
         """
         [Implementación de RawLogTransmitter] Envia RawLogBlock de agente R (Recolector)
         a agente P (Procesador).
@@ -43,7 +43,7 @@ class SPADETransmitterAdapter(RawLogTransmitter, RemoteLogTransmitter):
             )
 
             # 3. Enviar el mensaje
-            self.agent.send(msg)
+            await behavior_context.send(msg)
             return True
 
         except Exception as e:

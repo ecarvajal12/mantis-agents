@@ -22,8 +22,7 @@ class ProcessorAgent(Agent):
     async def setup(self):
         print(f"Agente P iniciado. JID: {self.jid}")
 
-        # Definición del Template de Mensajes
-        # Solo escuchar mensajes de logs crudos
+        # Definición del Template de Mensajes, solo escucha mensajes de logs crudos
         template = Template(metadata={"performative": "inform", "ontology": "raw_logs"})
 
         # Registrar el comportamiento de recepción

@@ -8,6 +8,6 @@ class RawLogTransmitter(ABC):
     el agente P (Procesador)
     """
     @abstractmethod
-    def transmit_raw_block(self, raw_block: RawLogBlock) -> bool:
+    async def transmit_raw_block(self, raw_block: RawLogBlock, behavior_context) -> bool:
         """Envía un bloque de log crudo al Agente Procesador."""
         pass

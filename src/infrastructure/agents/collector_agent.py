@@ -20,7 +20,7 @@ class CollectorAgent(Agent):
     """
 
     def __init__(self, jid, password, hostname, verify_cert=False, debug=False):
-        super(jid, password, verify_cert, debug)
+        super().__init__(jid, password, verify_cert, debug)
         self.hostname = hostname
         self.log_positions = LOG_FILES.copy()
         self.log_reader: LogReader = LogFileAdapter()
@@ -41,7 +41,7 @@ class CollectorAgent(Agent):
 
             for file_path, last_pos in agent.log_positions.items():
                 # Ejecutar el Caso de Uso
-                new_pos = agent.collect_uc.execute(agent.hostname, file_path, last_pos)
+                new_pos = await agent.collect_uc.execute(agent.hostname, file_path, last_pos, behavior_context=self)
 
                 # Actualizar el offset de lectura para la próxima ejecución
                 agent.log_positions[file_path] = new_pos

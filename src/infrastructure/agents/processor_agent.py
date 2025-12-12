@@ -24,6 +24,7 @@ class ProcessorAgent(Agent):
 
         # Definición del Template de Mensajes, solo escucha mensajes de logs crudos
         template = Template(metadata={"performative": "inform", "ontology": "raw_logs"})
+        
 
         # Registrar el comportamiento de recepción
         receive_b = self.ReceiveRawLogBehaviour()

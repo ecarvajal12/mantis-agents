@@ -24,7 +24,7 @@ class CollectorAgent(Agent):
         self.hostname = hostname
         self.log_positions = LOG_FILES.copy()
         self.log_reader: LogReader = LogFileAdapter()
-        self.raw_transmitter: RawLogTransmitter = SPADETransmitterAdapter(self)
+        self.raw_transmitter: RawLogTransmitter = SPADETransmitterAdapter(jid)
         self.collect_uc = CollectRawLogs(self.log_reader, self.raw_transmitter)
 
     async def setup(self):

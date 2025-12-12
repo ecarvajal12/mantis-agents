@@ -39,7 +39,7 @@ class SPADETransmitterAdapter(RawLogTransmitter, RemoteLogTransmitter):
                 to=PROCESSOR_AGENT_JID,
                 body=content_json,
                 # Usar INFORM para notificar al Agente P sobre nuevos logs crudos
-                metadata={"perfomative": "inform", "ontology": "raw_logs"}
+                metadata={"performative": "inform", "ontology": "raw_logs"}
             )
 
             # 3. Enviar el mensaje

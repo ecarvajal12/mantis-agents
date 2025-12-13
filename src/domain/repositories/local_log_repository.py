@@ -5,7 +5,7 @@ from abc import ABC, abstractmethod
 
 class LocalLogRepository(ABC):
     """
-    Interfaz para la persistencia local de logs (SQLite3)
+    Interfaz para la persistencia local de logs (SQLite3).
     """
 
     @abstractmethod

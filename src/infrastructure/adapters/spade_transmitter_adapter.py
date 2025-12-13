@@ -50,7 +50,7 @@ class SPADETransmitterAdapter(RawLogTransmitter, RemoteLogTransmitter):
             print(f"Error al enviar RawLogBlock a P: {e}")
             return False
 
-    def transmit_logs(self, log_entries: List[LogEntry]) -> bool:
+    async def transmit_logs(self, log_entries: List[LogEntry], behavior_context) -> bool:
         """
         [Implementación de RemoteLogTransmitter] Envía LogEntry de agente S (Sincronizador) 
         a agente C (Central).
@@ -69,7 +69,7 @@ class SPADETransmitterAdapter(RawLogTransmitter, RemoteLogTransmitter):
             )
 
             # 3. Enviar el mensaje
-            self.agent.send(msg)
+            await behavior_context.send(msg)
             return True
 
         except Exception as e:

@@ -14,7 +14,7 @@ class SynchronizeLogs:
         self._local_repo = local_repo
         self._remote_transmitter = remote_transmitter
 
-    def execute(self, batch_size: int = 100):
+    async def execute(self, behavior_context, batch_size: int = 100):
         """
         Busca logs pendientes, los envía y marca como sincronizados.
         """
@@ -28,7 +28,7 @@ class SynchronizeLogs:
         print(f"Iniciando sincronización de {len(logs_to_sync)} logs.")
 
         # 2. Transmitir
-        success = self._remote_transmitter.transmit_logs(logs_to_sync)
+        success = await self._remote_transmitter.transmit_logs(logs_to_sync, behavior_context)
 
         if success:
             # 3. Marcar como sincronizados si la transmisión fue exitosa

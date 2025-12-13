@@ -63,7 +63,7 @@ class SQLiteLogRepository(LocalLogRepository):
         """Recupera logs que no estan sincronizados, es decir cuyo campo synced es igual a 0."""
         sql = """
         SELECT id, hostname, timestamp, level, source_file, message, synced
-        FROM logs WHERE synced = O LIMIT ?
+        FROM logs WHERE synced = 0 LIMIT ?
         """
         self._cursor.execute(sql, (limit,))
         rows = self._cursor.fetchall()

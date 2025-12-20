@@ -19,15 +19,15 @@ async def main():
     print(f"--- Iniciando Agentes de Monitorización en Host: {HOST_HOSTNAME} ---")
 
     # Agente Procesador (P): Escucha y Persiste en SQLite
-    agent_p = ProcessorAgent(jid=PROCESSOR_JID, password=PASSWORD)
+    agent_p = ProcessorAgent(jid=PROCESSOR_JID, password="processor_password")
     await agent_p.start()
 
     # Agente Recolector (R): Lee Logs y Envía a P
-    agent_r = CollectorAgent(jid=COLLECTOR_JID, password=PASSWORD, hostname=HOST_HOSTNAME)
+    agent_r = CollectorAgent(jid=COLLECTOR_JID, password="collector_password", hostname=HOST_HOSTNAME)
     await agent_r.start()
 
     # Agente Sincronizador (S): Lee SQLite y Envía a C
-    agent_s = SynchronizerAgent(jid=SYNCHRONIZER_JID, password=PASSWORD)
+    agent_s = SynchronizerAgent(jid=SYNCHRONIZER_JID, password="synchronizer_password")
     await agent_s.start()
 
     print("Todos los agentes del host (R, P, S) están corriendo.")

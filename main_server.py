@@ -5,7 +5,7 @@ from src.infrastructure.adapters.spade_transmitter_adapter import CENTRAL_AGENT_
 
 # --- CONFIGURACIÓN DEL ENTORNO XMPP ---
 XMPP_SERVER_DOMAIN = "localhost"
-PASSWORD = "test_password"
+PASSWORD = "central_password"
 
 CENTRAL_JID = CENTRAL_AGENT_JID
 # ---

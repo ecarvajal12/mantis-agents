@@ -51,12 +51,12 @@ class PostgreSQLLogRepository(CentralLogRepository):
 
         insert_sql = """
         INSERT INTO central_logs (hostname, timestamp, level, source_file, message)
-        VALUES (%s, %s, %s, %s, %s)uneg
+        VALUES (%s, %s, %s, %s, %s)
         """
 
         values = [
             (
-                entry.hostmame,
+                entry.hostname,
                 entry.timestamp,
                 entry.level,
                 entry.source_file,

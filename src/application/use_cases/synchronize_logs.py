@@ -32,7 +32,7 @@ class SynchronizeLogs:
 
         if success:
             # 3. Marcar como sincronizados si la transmisión fue exitosa
-            log_ids = [log.id_local for log in logs_to_sync if log.id_local is not None]
+            log_ids = [log.id for log in logs_to_sync if log.id is not None]
             self._local_repo.mark_as_synced(log_ids)
             print(f"Sincronización exitosa. Marcados {len(log_ids)} logs.")
 

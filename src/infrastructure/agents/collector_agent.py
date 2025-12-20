@@ -1,5 +1,6 @@
 import asyncio
 from src.infrastructure.adapters.spade_transmitter_adapter import SPADETransmitterAdapter
+from src.infrastructure.adapters.multi_os_log_reader import MultiOSLogReader
 from src.infrastructure.adapters.log_file_adapter import LogFileAdapter
 from src.domain.gateways.raw_log_transmitter import RawLogTransmitter
 from src.domain.gateways.log_reader import LogReader
@@ -9,8 +10,8 @@ from spade.agent import Agent
 
 # Diccionario de archivos a monitorizar y su respectiva posición de lectura
 LOG_FILES = {
-    "/var/log/dpkg.log": 0,
-    "/var/log/alternatives.log": 0,
+    "/var/log/syslog": None,
+    "/var/log/auth.log": None,
 }
 
 
@@ -23,7 +24,8 @@ class CollectorAgent(Agent):
         super().__init__(jid, password, verify_cert, debug)
         self.hostname = hostname
         self.log_positions = LOG_FILES.copy()
-        self.log_reader: LogReader = LogFileAdapter()
+        # self.log_reader: LogReader = LogFileAdapter()
+        self.log_reader: LogReader = MultiOSLogReader()
         self.raw_transmitter: RawLogTransmitter = SPADETransmitterAdapter(jid)
         self.collect_uc = CollectRawLogs(self.log_reader, self.raw_transmitter)
 

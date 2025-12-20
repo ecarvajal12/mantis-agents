@@ -1,3 +1,4 @@
+from typing import Any
 from src.domain.gateways.raw_log_transmitter import RawLogTransmitter
 from src.domain.gateways.log_reader import LogReader
 from src.domain.entities.raw_log_block import RawLogBlock
@@ -13,7 +14,7 @@ class CollectRawLogs:
         self._log_reader = log_reader
         self._raw_transmitter = raw_transmitter
 
-    async def execute(self, hostname: str, file_path: str, last_position: int, behavior_context):
+    async def execute(self, hostname: str, file_path: Any, last_position: int, behavior_context):
         """
         Lee el log, envía el bloque crudo al Agente P y devuelve la nueva posición.
         """

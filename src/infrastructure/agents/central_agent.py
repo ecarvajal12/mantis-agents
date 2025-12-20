@@ -6,6 +6,7 @@ from src.application.use_cases.persist_central_logs import PersistCentralLogs
 from spade.template import Template
 from spade.behaviour import CyclicBehaviour
 from spade.agent import Agent
+from datetime import datetime
 
 
 class CentralAgent(Agent):
@@ -21,7 +22,8 @@ class CentralAgent(Agent):
     async def setup(self):
         print(f"Agente C (Central) iniciado. JID: {self.jid}")
         template = Template(metadata={"performative": "inform", "ontology": "structured_logs"})
-        pass
+        receive_b = self.ReceiveLogBehaviour()
+        self.add_behaviour(receive_b, template)
 
     class ReceiveLogBehaviour(CyclicBehaviour):
         async def run(self):
@@ -37,15 +39,21 @@ class CentralAgent(Agent):
                     data_list = json.loads(msg.body)
 
                     # Convertir diccionarios a entidades LogEntry
-                    log_entries = [
-                        LogEntry(
-                            hostname=d["hostname"],
-                            timestamp=d["timestamp"],
-                            level=d["level"],
-                            source_file=d["source_file"],
-                            message=d["message"],
-                        ) for d in data_list
-                    ]
+                    log_entries = []
+
+                    for d in data_list:
+                        ts_seconds = float(d["timestamp"]) / 1000000.0
+                        dt_object = datetime.fromtimestamp(ts_seconds)
+
+                        log_entries.append(
+                            LogEntry(
+                                hostname=d["hostname"],
+                                timestamp=dt_object,
+                                level=d["level"],
+                                source_file=d["source_file"],
+                                message=d["message"],
+                            )
+                        )
 
                     # Ejecutar el Caso de Uso (Persistencia)
                     agent.persist_uc.execute(log_entries)

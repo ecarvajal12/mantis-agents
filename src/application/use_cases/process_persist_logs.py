@@ -15,21 +15,42 @@ class ProcessAndPersistLogs():
 
     def _parse_line_to_entry(self, hostname: str, file_path: str, line: str) -> Optional[LogEntry]:
         """
-        Lógica compleja para convertir una línea de texto a LogEntry.
+        Lógica de parsing ajustada al formato: 
+        [TIMESTAMP] [PROGRAMA/IDENTIFICADOR] [NIVEL]: [MENSAJE]
         """
         try:
-            # Ejemplo simplificado: [Timestamp] [Level] Message
+            # 1. Definir los niveles Syslog críticos y sus equivalentes en texto:
+            CRITICAL_LEVELS = [
+                'EMERG',    # Emergency
+                'ALERT',    # Alert
+                'CRIT',     # Critical (El nivel real que usa logger -p daemon.crit)
+                'ERR',      # Error (El nivel que usamos: logger -p daemon.err)
+                'WARNING',  # Warning
+                'ERROR',    # Equivalente en aplicaciones
+                'CRITICAL'  # Equivalente en aplicaciones
+            ]
+            
+            # 2. Dividir la línea por espacios (el delimitador principal)
             parts = line.split()
+            
+            # Verificación mínima (Timestamp, Programa, Nivel: )
             if len(parts) < 3:
-                return None
+                return None 
 
-            # Extracción de los campos
+            # 3. Extracción de los campos
             timestamp = parts[0]
-            level = parts[1].upper()
-            message = " ".join(parts[2:])
+            # parts[1] es el PROGRAMA/IDENTIFICADOR (lo descartamos o usamos como source_file secundario)
+            
+            # El nivel está en parts[2], pero incluye un ':' al final (ej. 'ERR:')
+            raw_level = parts[2]
+            level = raw_level.strip(':').upper()
+            
+            # El mensaje comienza a partir de parts[3]
+            message = " ".join(parts[3:])
 
-            # Filtrar solo logs críticos (ej. ERROR, CRITICAL)
-            if level in ['ERROR', 'CRITICAL', 'ALERT', 'EMERG']:
+            # 4. Filtrar logs críticos
+            if level in CRITICAL_LEVELS:
+                # 5. Si es crítico, persistir
                 return LogEntry(
                     hostname=hostname,
                     timestamp=timestamp,
@@ -41,7 +62,8 @@ class ProcessAndPersistLogs():
             return None
 
         except Exception as e:
-            # Manejar errores de parsing
+            # Si quieres depurar, puedes imprimir el error aquí.
+            # print(f"Error de parsing en línea: '{line}' - {e}")
             return None
 
     def execute(self, raw_block: RawLogBlock):
